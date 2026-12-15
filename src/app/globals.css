@@ -1,18 +1,25 @@
 @import "tailwindcss";
 
 :root {
-  --cream: #fff9f5;
-  --surface: #ffffff;
-  --line: #f4e8e3;
-  --ink: #3a2b2b;
-  --ink-soft: #7a6767;
-  --cocoa: #4a3434;
-  --accent: #e8a5ad;
-  --rose: #f9dee0;
-  --peach: #fde8da;
-  --lavender: #ece5f6;
-  --sage: #e4eddf;
-  --vanilla: #fff3d6;
+  /* Palette de la dame */
+  --cream: #f2f3e5;     /* fond principal */
+  --olive: #5d693b;     /* couleur principale */
+  --gold: #b29d32;      /* moutarde / doré */
+  --accent: #dfa47c;    /* pêche / terracotta */
+  --ink: #393e28;       /* texte foncé */
+
+  /* Dérivées */
+  --surface: #fafbf1;
+  --line: #e2e4cc;
+  --ink-soft: #6b7155;
+  --cocoa: #5d693b;     /* ancien brun foncé -> olive */
+
+  /* Fonds pastel (tons clairs de la palette) */
+  --rose: #f6e2d3;      /* pêche clair */
+  --peach: #f9ece0;     /* pêche très clair */
+  --lavender: #e4e8d4;  /* olive clair */
+  --sage: #dce3c8;      /* olive plus soutenu */
+  --vanilla: #f1e9c4;   /* doré clair */
 }
 
 @theme inline {
@@ -23,6 +30,8 @@
   --color-ink-soft: var(--ink-soft);
   --color-cocoa: var(--cocoa);
   --color-accent: var(--accent);
+  --color-olive: var(--olive);
+  --color-gold: var(--gold);
   --color-rose: var(--rose);
   --color-peach: var(--peach);
   --color-lavender: var(--lavender);

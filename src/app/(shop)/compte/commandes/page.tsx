@@ -3,7 +3,8 @@ import Link from "next/link";
 import { redirect } from "next/navigation";
 import { ArrowRight } from "lucide-react";
 import { formatPrice } from "@/lib/catalog";
-import { ORDER_STATUS, type OrderStatus } from "@/lib/order-status";
+import type { OrderStatus } from "@/lib/order-status";
+import { displayStatus, type PaymentProofStatus } from "@/lib/payment";
 import { createClient } from "@/lib/supabase/server";
 
 export const metadata: Metadata = {
@@ -15,6 +16,7 @@ type OrderListRow = {
   id: string;
   order_number: number;
   status: OrderStatus;
+  payment_proof_status: PaymentProofStatus;
   total: number;
   created_at: string;
   order_items: { product_name: string; quantity: number }[];
@@ -42,7 +44,7 @@ export default async function MyOrdersPage() {
   const { data, error } = await supabase
     .from("orders")
     .select(
-      "id, order_number, status, total, created_at, order_items(product_name, quantity)"
+      "id, order_number, status, payment_proof_status, total, created_at, order_items(product_name, quantity)"
     )
     .eq("user_id", user.id)
     .order("created_at", { ascending: false })
@@ -85,8 +87,10 @@ export default async function MyOrdersPage() {
         ) : (
           <ul className="mt-10 space-y-4">
             {orders.map((order) => {
-              const status =
-                ORDER_STATUS[order.status] ?? ORDER_STATUS.pending_payment;
+              const status = displayStatus(
+                order.status,
+                order.payment_proof_status
+              );
               const summary = order.order_items
                 .map((item) => `${item.quantity} × ${item.product_name}`)
                 .join(", ");

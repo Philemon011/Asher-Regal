@@ -12,6 +12,7 @@ export default async function ShopLayout({
   const { data } = await supabase.auth.getClaims();
   const claims = data?.claims;
   const email = typeof claims?.email === "string" ? claims.email : null;
+  const userId = typeof claims?.sub === "string" ? claims.sub : null;
 
   // Uniquement pour afficher ou non le lien : la vraie protection est dans l'admin.
   let isAdmin = false;
@@ -27,7 +28,7 @@ export default async function ShopLayout({
   return (
     <>
       <CartHydrator />
-      <SiteHeader userEmail={email} isAdmin={isAdmin} />
+      <SiteHeader userEmail={email} userId={userId} isAdmin={isAdmin} />
       <main>{children}</main>
     </>
   );

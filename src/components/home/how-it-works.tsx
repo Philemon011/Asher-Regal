@@ -4,7 +4,7 @@ import { MotionConfig, motion } from "motion/react";
 import {
   Cake,
   CalendarClock,
-  CreditCard,
+  Smartphone,
   Gift,
   User,
   type LucideIcon,
@@ -37,9 +37,9 @@ const steps: {
     tint: "bg-lavender",
   },
   {
-    title: "Payez en ligne",
-    text: "Réglez votre commande en ligne et suivez son avancement depuis votre compte.",
-    icon: CreditCard,
+    title: "Payez par Mobile Money",
+    text: "Envoyez le montant par Moov ou MTN, puis la capture du dépôt. Suivez ensuite votre commande depuis votre compte.",
+    icon: Smartphone,
     tint: "bg-sage",
   },
 ];

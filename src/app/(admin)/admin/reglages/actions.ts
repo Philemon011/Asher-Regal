@@ -6,6 +6,7 @@ import {
   parseScheduleForm,
   type ScheduleFormState,
 } from "@/lib/schemas/schedule";
+import { parseMomoForm, type MomoFormState } from "@/lib/schemas/momo";
 
 export async function updateSchedule(
   _previous: ScheduleFormState,
@@ -38,4 +39,36 @@ export async function updateSchedule(
   revalidatePath("/admin/reglages");
   revalidatePath("/commander/informations");
   return { success: "Réglages enregistrés.", values };
+}
+export async function updateMomoSettings(
+  _previous: MomoFormState,
+  formData: FormData
+): Promise<MomoFormState> {
+  const { supabase } = await requireAdmin("/admin/reglages");
+
+  const parsed = parseMomoForm(formData);
+  if (!parsed.ok) return parsed.state;
+  const { data, values } = parsed;
+
+  const { data: updated, error } = await supabase
+    .from("shop_settings")
+    .update({
+      momo_moov_number: data.moov,
+      momo_mtn_number: data.mtn,
+      momo_account_name: data.accountName,
+    })
+    .eq("id", true)
+    .select("id");
+
+  if (error || !updated || updated.length === 0) {
+    console.error("Réglage des numéros Momo impossible :", error?.code);
+    return { error: "Impossible d'enregistrer. Réessayez.", values };
+  }
+
+  revalidatePath("/admin/reglages");
+  revalidatePath("/commandes/[id]", "page");
+  return {
+    success: "Numéros enregistrés.",
+    values: { moov: data.moov, mtn: data.mtn, accountName: data.accountName },
+  };
 }

@@ -1,10 +1,20 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound, redirect } from "next/navigation";
-import { BadgeCheck } from "lucide-react";
+import { BadgeCheck, CircleCheck, Hourglass } from "lucide-react";
 import { CheckoutProgress } from "@/components/shop/checkout-progress";
 import { formatPrice } from "@/lib/catalog";
-import { ORDER_STATUS, type OrderStatus } from "@/lib/order-status";
+import type { OrderStatus } from "@/lib/order-status";
+import { MomoPayment } from "@/components/shop/momo-payment";
+import {
+  MOMO_OPERATORS,
+  PAYMENT_PROOF_BUCKET,
+  availableOperators,
+  displayStatus,
+  type MomoOperator,
+  type PaymentProofStatus,
+} from "@/lib/payment";
+import { getMomoNumbers } from "@/lib/payment.server";
 import { createClient } from "@/lib/supabase/server";
 
 export const metadata: Metadata = {
@@ -33,6 +43,10 @@ type OrderRow = {
   delivery_zone_name: string | null;
   delivery_fee_due: number;
   total: number;
+  payment_due_at: string;
+  payment_proof_status: PaymentProofStatus;
+  payment_proof_path: string | null;
+  payment_method: MomoOperator | null;
   order_items: {
     product_name: string;
     unit_price: number;
@@ -46,6 +60,11 @@ const whenFormatter = new Intl.DateTimeFormat("fr-FR", {
   timeStyle: "short",
   timeZone: "Africa/Porto-Novo",
 });
+
+// Cette page est rendue à chaque visite : l'heure courante est celle de la requête.
+function isPast(iso: string) {
+  return new Date(iso).getTime() <= Date.now();
+}
 
 export default async function OrderConfirmationPage({
   params,
@@ -68,7 +87,7 @@ export default async function OrderConfirmationPage({
   const { data } = await supabase
     .from("orders")
     .select(
-      "id, order_number, status, first_name, last_name, phone, address, notes, is_gift, gift_message, scheduled_for, subtotal, discount, total, fulfillment, delivery_zone_name, delivery_fee_due, order_items(product_name, unit_price, quantity, line_total)"
+      "id, order_number, status, first_name, last_name, phone, address, notes, is_gift, gift_message, scheduled_for, subtotal, discount, total, fulfillment, delivery_zone_name, delivery_fee_due, payment_due_at, payment_proof_status, payment_proof_path, payment_method, order_items(product_name, unit_price, quantity, line_total)"
     )
     .eq("id", id)
     .maybeSingle();
@@ -77,7 +96,21 @@ export default async function OrderConfirmationPage({
   if (!data) notFound();
 
   const order = data as OrderRow;
-  const status = ORDER_STATUS[order.status] ?? ORDER_STATUS.pending_payment;
+  const status = displayStatus(order.status, order.payment_proof_status);
+
+  const awaitingPayment = order.status === "pending_payment";
+  const proofSent = awaitingPayment && order.payment_proof_status === "submitted";
+  const canPay = awaitingPayment && !proofSent && !isPast(order.payment_due_at);
+
+  const numbers = canPay ? await getMomoNumbers(supabase) : null;
+
+  let proofUrl: string | null = null;
+  if (proofSent && order.payment_proof_path) {
+    const { data: signed } = await supabase.storage
+      .from(PAYMENT_PROOF_BUCKET)
+      .createSignedUrl(order.payment_proof_path, 60 * 10);
+    proofUrl = signed?.signedUrl ?? null;
+  }
 
   return (
     <section className="px-5 pb-24 pt-10 sm:px-8 sm:pt-16">
@@ -213,11 +246,72 @@ export default async function OrderConfirmationPage({
           )}
         </div>
 
-        {/* TEMPORAIRE : à remplacer par le vrai paiement (FedaPay ou KKiaPay). */}
-        <div className="mt-6 rounded-3xl bg-vanilla/80 p-6 text-center text-sm text-ink">
-          Le paiement en ligne sera disponible très bientôt. Votre commande est
-          bien conservée.
-        </div>
+        {canPay && numbers && availableOperators(numbers).length > 0 && (
+          <MomoPayment
+            orderId={order.id}
+            userId={user.id}
+            orderNumber={order.order_number}
+            amount={formatPrice(order.total)}
+            dueLabel={whenFormatter.format(new Date(order.payment_due_at))}
+            numbers={availableOperators(numbers).map((operator) => ({
+              operator,
+              number: numbers[operator],
+            }))}
+            accountName={numbers.accountName}
+            rejected={order.payment_proof_status === "rejected"}
+          />
+        )}
+
+        {canPay && numbers && availableOperators(numbers).length === 0 && (
+          <div className="mt-6 rounded-3xl bg-vanilla/80 p-6 text-center text-sm text-ink">
+            Le paiement n&apos;est pas disponible pour le moment. Votre
+            commande est bien conservée : contactez-nous pour la régler.
+          </div>
+        )}
+
+        {awaitingPayment && !proofSent && !canPay && (
+          <div className="mt-6 rounded-3xl bg-rose/70 p-6 text-center text-sm text-ink">
+            Le délai de paiement de cette commande est dépassé. Elle va être
+            annulée automatiquement.
+          </div>
+        )}
+
+        {proofSent && (
+          <div className="mt-6 rounded-3xl border border-line bg-surface p-6 sm:p-8">
+            <div className="flex items-start gap-4">
+              <div className="grid size-12 shrink-0 place-items-center rounded-2xl bg-lavender text-ink">
+                <Hourglass className="size-6" aria-hidden="true" />
+              </div>
+              <div>
+                <h2 className="font-display text-2xl text-ink">
+                  Capture reçue, merci !
+                </h2>
+                <p className="mt-1 text-sm text-ink-soft">
+                  Nous vérifions votre dépôt
+                  {order.payment_method
+                    ? ` ${MOMO_OPERATORS[order.payment_method].label}`
+                    : ""}
+                  . Votre commande passera à « Payée » dès que c&apos;est fait.
+                </p>
+              </div>
+            </div>
+            {proofUrl && (
+              // eslint-disable-next-line @next/next/no-img-element -- lien signé temporaire
+              <img
+                src={proofUrl}
+                alt="Votre capture de paiement"
+                className="mt-5 max-h-72 rounded-2xl border border-line object-contain"
+              />
+            )}
+          </div>
+        )}
+
+        {!awaitingPayment && order.status !== "cancelled" && (
+          <div className="mt-6 flex items-center justify-center gap-2 rounded-3xl bg-sage/70 p-5 text-sm font-medium text-ink">
+            <CircleCheck className="size-5" aria-hidden="true" />
+            Paiement confirmé. Merci !
+          </div>
+        )}
 
                 <div className="mt-8 flex flex-col items-center justify-center gap-3 sm:flex-row">
           <Link

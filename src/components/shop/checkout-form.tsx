@@ -373,7 +373,7 @@ export function CheckoutForm({
           <div className="flex items-center justify-between gap-4">
             <div>
               <p className="text-xs font-medium uppercase tracking-[0.18em] text-ink-soft">
-                {count} gâteau{count > 1 ? "x" : ""} · à payer en ligne
+                {count} gâteau{count > 1 ? "x" : ""} · à payer par Mobile Money
               </p>
               <p className="whitespace-nowrap font-display text-xl text-ink">
                 {formatPrice(total)}
@@ -475,7 +475,7 @@ export function CheckoutForm({
                     ? "La livraison est gratuite pour cette zone."
                     : `Le prix de la livraison (${formatPrice(
                       selectedZone.fee
-                    )}) se règle en espèces au livreur. Il n'est pas inclus dans le paiement en ligne.`}
+                    )}) se règle en espèces au livreur. Il n'est pas inclus dans le paiement Mobile Money.`}
                 </p>
               )}
             </>

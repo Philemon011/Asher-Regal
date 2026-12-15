@@ -14,5 +14,5 @@ export default async function AdminLayout({
 }) {
   const { user } = await requireAdmin();
 
-  return <AdminShell email={user.email ?? ""}>{children}</AdminShell>;
+  return <AdminShell email={user.email ?? ""} userId={user.id}>{children}</AdminShell>;
 }

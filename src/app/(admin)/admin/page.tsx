@@ -8,7 +8,8 @@ import {
   type LucideIcon,
 } from "lucide-react";
 import { formatPrice } from "@/lib/catalog";
-import { ORDER_STATUS, type OrderStatus } from "@/lib/order-status";
+import type { OrderStatus } from "@/lib/order-status";
+import { displayStatus, type PaymentProofStatus } from "@/lib/payment";
 import { requireAdmin } from "@/lib/auth/require-admin";
 import { todayInShopTimezone } from "@/lib/schemas/checkout";
 
@@ -18,6 +19,7 @@ type LatestOrder = {
   id: string;
   order_number: number;
   status: OrderStatus;
+  payment_proof_status: PaymentProofStatus;
   total: number;
   first_name: string;
   last_name: string;
@@ -71,7 +73,7 @@ export default async function AdminDashboardPage() {
 
   const startOfToday = `${todayInShopTimezone()}T00:00:00+01:00`;
 
-  const [today, toProcess, pending, products, latest] = await Promise.all([
+  const [today, toProcess, pending, toVerify, products, latest] = await Promise.all([
     supabase
       .from("orders")
       .select("id", { count: "exact", head: true })
@@ -85,17 +87,24 @@ export default async function AdminDashboardPage() {
       .select("id", { count: "exact", head: true })
       .eq("status", "pending_payment"),
     supabase
+      .from("orders")
+      .select("id", { count: "exact", head: true })
+      .eq("status", "pending_payment")
+      .eq("payment_proof_status", "submitted"),
+    supabase
       .from("products")
       .select("id", { count: "exact", head: true })
       .eq("is_published", true),
     supabase
       .from("orders")
-      .select("id, order_number, status, total, first_name, last_name, created_at")
+      .select(
+        "id, order_number, status, payment_proof_status, total, first_name, last_name, created_at"
+      )
       .order("created_at", { ascending: false })
       .limit(5),
   ]);
 
-  const failure = [today, toProcess, pending, products, latest].find(
+  const failure = [today, toProcess, pending, toVerify, products, latest].find(
     (result) => result.error
   );
   if (failure?.error) {
@@ -129,8 +138,9 @@ export default async function AdminDashboardPage() {
           tint="bg-peach"
         />
         <StatCard
-          label="En attente de paiement"
-          value={pending.count ?? 0}
+          label="Paiements à vérifier"
+          value={toVerify.count ?? 0}
+          hint={`${pending.count ?? 0} en attente de paiement au total`}
           icon={Hourglass}
           tint="bg-vanilla"
         />
@@ -160,8 +170,10 @@ export default async function AdminDashboardPage() {
         ) : (
           <ul className="mt-4 divide-y divide-line overflow-hidden rounded-3xl border border-line bg-surface">
             {latestOrders.map((order) => {
-              const status =
-                ORDER_STATUS[order.status] ?? ORDER_STATUS.pending_payment;
+              const status = displayStatus(
+                order.status,
+                order.payment_proof_status
+              );
 
               return (
                 <li key={order.id}>

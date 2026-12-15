@@ -9,6 +9,7 @@ import {
   type OrderStatus,
 } from "@/lib/order-status";
 import { requireAdmin } from "@/lib/auth/require-admin";
+import { displayStatus, type PaymentProofStatus } from "@/lib/payment";
 
 export const metadata: Metadata = { title: "Commandes" };
 
@@ -18,6 +19,7 @@ type OrderRow = {
   id: string;
   order_number: number;
   status: OrderStatus;
+  payment_proof_status: PaymentProofStatus;
   total: number;
   first_name: string;
   last_name: string;
@@ -85,7 +87,7 @@ export default async function AdminOrdersPage({
   let query = supabase
     .from("orders")
     .select(
-      "id, order_number, status, total, first_name, last_name, phone, scheduled_for, created_at, is_gift",
+      "id, order_number, status, payment_proof_status, total, first_name, last_name, phone, scheduled_for, created_at, is_gift",
       { count: "exact" }
     )
     .order("created_at", { ascending: false })
@@ -195,7 +197,7 @@ export default async function AdminOrdersPage({
         </p>
       ) : (
         <div className="mt-6 overflow-hidden rounded-3xl border border-line bg-surface">
-          <div className="hidden grid-cols-[5rem_1fr_8rem_11rem_10rem_7rem] gap-4 border-b border-line px-5 py-3 text-xs font-semibold uppercase tracking-wide text-ink-soft md:grid">
+          <div className="hidden grid-cols-[5rem_1fr_8rem_11rem_10rem_7rem] gap-4 border-b border-line px-5 py-3 text-xs font-semibold uppercase tracking-wide text-ink-soft xl:grid">
             <span>N°</span>
             <span>Client</span>
             <span>Créée le</span>
@@ -206,8 +208,10 @@ export default async function AdminOrdersPage({
 
           <ul className="divide-y divide-line">
             {orders.map((order) => {
-              const badge =
-                ORDER_STATUS[order.status] ?? ORDER_STATUS.pending_payment;
+              const badge = displayStatus(
+                order.status,
+                order.payment_proof_status
+              );
               const created = createdFormatter.format(new Date(order.created_at));
               const when = order.scheduled_for
                 ? whenFormatter.format(new Date(order.scheduled_for))
@@ -219,8 +223,8 @@ export default async function AdminOrdersPage({
                     href={`/admin/commandes/${order.id}`}
                     className="block px-5 py-4 transition-colors hover:bg-rose/30"
                   >
-                    {/* Téléphone */}
-                    <div className="space-y-2 md:hidden">
+                    {/* Téléphone, tablette et petit ordinateur */}
+                    <div className="space-y-2 xl:hidden">
                       <div className="flex items-start justify-between gap-3">
                         <p className="font-medium text-ink">
                           N° {order.order_number} · {order.first_name}{" "}
@@ -246,8 +250,8 @@ export default async function AdminOrdersPage({
                       </div>
                     </div>
 
-                    {/* Ordinateur */}
-                    <div className="hidden grid-cols-[5rem_1fr_8rem_11rem_10rem_7rem] items-center gap-4 text-sm md:grid">
+                    {/* Grand écran (le tableau a besoin d'environ 800 px) */}
+                    <div className="hidden grid-cols-[5rem_1fr_8rem_11rem_10rem_7rem] items-center gap-4 text-sm xl:grid">
                       <span className="font-medium text-ink">
                         {order.order_number}
                       </span>

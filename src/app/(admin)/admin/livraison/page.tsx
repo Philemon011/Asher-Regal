@@ -52,8 +52,8 @@ export default async function AdminDeliveryPage() {
         <Banknote className="mt-0.5 size-5 shrink-0" aria-hidden="true" />
         <p>
           Chaque zone a son prix de livraison. Ce prix n&apos;est{" "}
-          <strong>jamais ajouté</strong> au paiement en ligne : le client paie
-          en ligne ses gâteaux, et remet le prix de la livraison en espèces au
+          <strong>jamais ajouté</strong> au paiement Mobile Money : le client paie
+          ses gâteaux par Momo, et remet le prix de la livraison en espèces au
           livreur.
         </p>
       </div>

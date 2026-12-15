@@ -117,7 +117,7 @@ export default async function AdminCustomersPage({
         </p>
       ) : (
         <div className="mt-6 overflow-hidden rounded-3xl border border-line bg-surface">
-          <div className="hidden grid-cols-[minmax(0,1.6fr)_9rem_7rem_6rem_8rem_8rem] gap-4 border-b border-line px-5 py-3 text-xs font-semibold uppercase tracking-wide text-ink-soft md:grid">
+          <div className="hidden grid-cols-[minmax(0,1.6fr)_9rem_7rem_6rem_8rem_8rem] gap-3 border-b border-line px-5 py-3 text-xs font-semibold uppercase tracking-wide text-ink-soft md:grid">
             <span>Client</span>
             <span>Téléphone</span>
             <span>Inscrit le</span>
@@ -161,7 +161,7 @@ export default async function AdminCustomersPage({
                     </div>
 
                     {/* Ordinateur */}
-                    <div className="hidden grid-cols-[minmax(0,1.6fr)_9rem_7rem_6rem_8rem_8rem] items-center gap-4 text-sm md:grid">
+                    <div className="hidden grid-cols-[minmax(0,1.6fr)_9rem_7rem_6rem_8rem_8rem] items-center gap-3 text-sm md:grid">
                       <span className="min-w-0">
                         <span className="flex items-center gap-2">
                           <span className="truncate font-medium text-ink">

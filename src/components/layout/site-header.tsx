@@ -1,11 +1,13 @@
 "use client";
 
+import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { AnimatePresence, MotionConfig, motion } from "motion/react";
 import { Menu, ShoppingBag, X } from "lucide-react";
 import { useCartStore } from "@/stores/cart-store";
 import { signOut } from "@/app/(auth)/actions";
+import { NotificationBell } from "@/components/notifications/notification-bell";
 
 const links = [
   { href: "/commander", label: "Nos gâteaux" },
@@ -96,9 +98,11 @@ function UserMenu({ email, isAdmin }: { email: string; isAdmin: boolean }) {
 
 export function SiteHeader({
   userEmail,
+  userId,
   isAdmin,
 }: {
   userEmail: string | null;
+  userId: string | null;
   isAdmin: boolean;
 }) {
   const [open, setOpen] = useState(false);
@@ -136,9 +140,16 @@ export function SiteHeader({
           <Link
             href="/"
             aria-label="Retour à l'accueil"
-            className="font-display text-2xl text-ink"
+            className="shrink-0"
           >
-            Asher Regal
+            <Image
+              src="/logo.png"
+              alt="Asher Regal"
+              width={425}
+              height={273}
+              preload
+              className="h-12 w-auto sm:h-16"
+            />
           </Link>
 
           <nav
@@ -167,6 +178,8 @@ export function SiteHeader({
                 Connexion
               </Link>
             )}
+
+            {userId && <NotificationBell userId={userId} audience="customer" />}
 
             <Link
               href="/commander/recapitulatif"

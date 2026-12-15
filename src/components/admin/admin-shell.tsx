@@ -1,8 +1,9 @@
 "use client";
 
+import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useEffect, useState, type ReactNode } from "react";
+import { useEffect, useState, useSyncExternalStore, type ReactNode } from "react";
 import { AnimatePresence, MotionConfig, motion } from "motion/react";
 import {
   Cake,
@@ -20,6 +21,7 @@ import {
   type LucideIcon,
 } from "lucide-react";
 import { signOut } from "@/app/(auth)/actions";
+import { NotificationBell } from "@/components/notifications/notification-bell";
 
 type NavItem = {
   href: string;
@@ -43,8 +45,14 @@ const NAV: NavItem[] = [
 function Brand() {
   return (
     <div className="px-3">
-      <Link href="/admin" className="font-display text-2xl text-ink">
-        Asher Regal
+      <Link href="/admin" className="block w-fit">
+        <Image
+          src="/logo.png"
+          alt="Asher Regal"
+          width={425}
+          height={273}
+          className="h-14 w-auto"
+        />
       </Link>
       <p className="text-xs text-ink-soft">Administration</p>
     </div>
@@ -102,6 +110,19 @@ function NavList({
   );
 }
 
+// Largeur « lg » (1024 px et plus) ; false au premier rendu côté serveur.
+function useIsDesktop() {
+  return useSyncExternalStore(
+    (onChange) => {
+      const query = window.matchMedia("(min-width: 1024px)");
+      query.addEventListener("change", onChange);
+      return () => query.removeEventListener("change", onChange);
+    },
+    () => window.matchMedia("(min-width: 1024px)").matches,
+    () => false
+  );
+}
+
 function SidebarFooter({ email }: { email: string }) {
   return (
     <div className="space-y-1 border-t border-line pt-4">
@@ -128,13 +149,16 @@ function SidebarFooter({ email }: { email: string }) {
 
 export function AdminShell({
   email,
+  userId,
   children,
 }: {
   email: string;
+  userId: string;
   children: ReactNode;
 }) {
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
+  const isDesktop = useIsDesktop();
 
   useEffect(() => {
     if (!open) return;
@@ -164,6 +188,11 @@ export function AdminShell({
         {/* Barre du haut (téléphone et tablette) */}
         <header className="sticky top-0 z-30 flex h-16 items-center justify-between border-b border-line bg-cream/90 px-5 backdrop-blur-xl lg:hidden">
           <Brand />
+          <div className="flex items-center gap-1">
+            {/* Une seule cloche active à la fois : celle-ci sous lg, l'autre au-dessus */}
+            {!isDesktop && (
+              <NotificationBell userId={userId} audience="admin" sound />
+            )}
           <button
             type="button"
             onClick={() => setOpen(true)}
@@ -173,6 +202,7 @@ export function AdminShell({
           >
             <Menu className="size-5" aria-hidden="true" />
           </button>
+          </div>
         </header>
 
         {/* Tiroir (téléphone et tablette) */}
@@ -221,6 +251,13 @@ export function AdminShell({
         </AnimatePresence>
 
         <div className="lg:pl-64">
+          {isDesktop && (
+            <div className="sticky top-0 z-20 flex justify-end px-8 pt-4">
+              <div className="rounded-full border border-line bg-surface/90 shadow-sm backdrop-blur">
+                <NotificationBell userId={userId} audience="admin" sound />
+              </div>
+            </div>
+          )}
           <main className="mx-auto max-w-6xl px-5 py-8 sm:px-8 sm:py-10">
             {children}
           </main>

@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 
 export default function AuthLayout({
@@ -11,9 +12,16 @@ export default function AuthLayout({
         <Link
           href="/"
           aria-label="Retour à l'accueil"
-          className="block text-center font-display text-3xl text-ink"
+          className="mx-auto block w-fit"
         >
-          Asher Regal
+          <Image
+            src="/logo.png"
+            alt="Asher Regal"
+            width={425}
+            height={273}
+            preload
+            className="h-24 w-auto sm:h-28"
+          />
         </Link>
         <div className="mt-8 rounded-[2rem] border border-line bg-surface p-6 shadow-[0_24px_60px_-30px_rgba(74,52,52,0.35)] sm:p-8">
           {children}

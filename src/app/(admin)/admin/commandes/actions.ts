@@ -38,7 +38,7 @@ export async function updateOrderStatus(
     if (message.includes("payment_required")) {
       return {
         error:
-          "Le statut « Payée » est défini automatiquement à la confirmation du paiement.",
+          "Le paiement ne peut être confirmé qu'après réception de la capture du client.",
       };
     }
 
@@ -53,5 +53,35 @@ export async function updateOrderStatus(
   revalidatePath(`/admin/commandes/${orderId}`);
   revalidatePath("/admin/commandes");
   revalidatePath("/admin");
+  revalidatePath(`/commandes/${orderId}`);
+  return null;
+}
+
+// La capture ne prouve pas le paiement : le client devra en envoyer une autre.
+export async function rejectPaymentProof(
+  _previous: StatusActionState,
+  formData: FormData
+): Promise<StatusActionState> {
+  const orderId = String(formData.get("orderId") ?? "");
+  if (!UUID.test(orderId)) return { error: "Demande invalide." };
+
+  const { supabase } = await requireAdmin(`/admin/commandes/${orderId}`);
+
+  const { error } = await supabase.rpc("reject_payment_proof", {
+    p_order_id: orderId,
+  });
+
+  if (error) {
+    if ((error.message ?? "").includes("not_reviewable")) {
+      return { error: "Cette capture n'est plus à vérifier. Actualisez la page." };
+    }
+    console.error("Refus de capture impossible :", error.code);
+    return { error: "Impossible de refuser la capture. Réessayez." };
+  }
+
+  revalidatePath(`/admin/commandes/${orderId}`);
+  revalidatePath("/admin/commandes");
+  revalidatePath("/admin");
+  revalidatePath(`/commandes/${orderId}`);
   return null;
 }
