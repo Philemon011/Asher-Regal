@@ -36,7 +36,7 @@ function EmptyState() {
             </p>
             <Link
                 href="/commander"
-                className="mt-7 inline-flex h-12 items-center rounded-full border-2 border-ink bg-cocoa px-8 font-display text-sm uppercase tracking-wide text-cream transition-transform motion-safe:active:scale-95"
+                className="mt-7 inline-flex h-12 items-center rounded-full border-2 border-ink bg-cocoa px-8 font-display text-sm uppercase tracking-caps text-cream transition-transform motion-safe:active:scale-95"
             >
                 Choisir mes gâteaux
             </Link>
@@ -214,7 +214,7 @@ export function OrderReview({ products }: { products: Product[] }) {
 
                     <Link
                         href="/commander/informations"
-                        className="group mt-6 flex h-14 w-full items-center justify-center gap-2 rounded-full border-2 border-ink bg-cocoa font-display text-base uppercase tracking-wide text-cream shadow-[0_10px_28px_-14px_rgba(74,52,52,0.6)] transition-transform motion-safe:active:scale-95"
+                        className="group mt-6 flex h-14 w-full items-center justify-center gap-2 rounded-full border-2 border-ink bg-cocoa font-display text-base uppercase tracking-caps text-cream shadow-[0_10px_28px_-14px_rgba(74,52,52,0.6)] transition-transform motion-safe:active:scale-95"
                     >
                         Passer à la caisse
                         <ArrowRight

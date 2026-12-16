@@ -38,7 +38,7 @@ export function OrderButton() {
       href={DESTINATION}
       onClick={handleClick}
       aria-busy={loading}
-      className="group inline-flex min-w-[14rem] items-center justify-center gap-2.5 rounded-full border-2 border-ink bg-cocoa px-9 py-4 font-display text-base uppercase tracking-wide text-cream shadow-[0_10px_28px_-14px_rgba(74,52,52,0.6)] transition-transform motion-safe:hover:-translate-y-0.5 motion-safe:active:scale-95 sm:min-w-[15rem] sm:px-10 sm:text-lg"
+      className="group inline-flex min-w-[14rem] items-center justify-center gap-2.5 rounded-full border-2 border-ink bg-cocoa px-9 py-4 font-display text-base uppercase tracking-caps text-cream shadow-[0_10px_28px_-14px_rgba(74,52,52,0.6)] transition-transform motion-safe:hover:-translate-y-0.5 motion-safe:active:scale-95 sm:min-w-[15rem] sm:px-10 sm:text-lg"
     >
       <AnimatePresence mode="wait" initial={false}>
         <motion.span

@@ -69,6 +69,14 @@ function UserMenu({ email, isAdmin }: { email: string; isAdmin: boolean }) {
             >
               Mes commandes
             </Link>
+            <Link
+              href="/compte/demandes"
+              role="menuitem"
+              onClick={() => setOpen(false)}
+              className="block rounded-xl px-3 py-2.5 text-sm font-medium text-ink transition-colors hover:bg-rose/60"
+            >
+              Mes demandes
+            </Link>
 
                         {isAdmin && (
               <Link
@@ -247,6 +255,13 @@ export function SiteHeader({
                       className="mt-2 block rounded-2xl px-3 py-3.5 text-base text-ink transition-colors hover:bg-rose/50"
                     >
                       Mes commandes
+                    </Link>
+                    <Link
+                      href="/compte/demandes"
+                      onClick={() => setOpen(false)}
+                      className="block rounded-2xl px-3 py-3.5 text-base text-ink transition-colors hover:bg-rose/50"
+                    >
+                      Mes demandes
                     </Link>
                                         {isAdmin && (
                       <Link

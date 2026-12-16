@@ -1,6 +1,7 @@
 "use client";
 
 import { useActionState } from "react";
+import { Select } from "@/components/ui/select";
 import { LoaderCircle } from "lucide-react";
 import {
   createProduct,
@@ -28,7 +29,7 @@ const border = (hasError: boolean) =>
   hasError ? "border-red-400" : "border-line";
 
 const labelClass =
-  "mb-2 block text-xs font-semibold uppercase tracking-wide text-ink";
+  "mb-2 block text-xs font-semibold uppercase tracking-caps text-ink";
 
 function FieldError({ message }: { message?: string }) {
   if (!message) return null;
@@ -151,20 +152,20 @@ export function ProductForm({
           <label htmlFor="categoryId" className={labelClass}>
             Catégorie
           </label>
-          <select
+          <Select
             id="categoryId"
             name="categoryId"
             defaultValue={values.categoryId}
-            className={`${field} h-12 ${border(!!errors.categoryId)}`}
-          >
-            <option value="">Aucune</option>
-            {categories.map((category) => (
-              <option key={category.id} value={category.id}>
-                {category.name}
-                {category.is_active ? "" : " (masquée)"}
-              </option>
-            ))}
-          </select>
+            invalid={!!errors.categoryId}
+            options={[
+              { value: "", label: "Aucune" },
+              ...categories.map((category) => ({
+                value: category.id,
+                label: category.name,
+                hint: category.is_active ? undefined : "Masquée sur le site",
+              })),
+            ]}
+          />
           <FieldError message={errors.categoryId} />
         </div>
       </div>

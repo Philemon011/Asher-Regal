@@ -197,7 +197,7 @@ export default async function AdminOrdersPage({
         </p>
       ) : (
         <div className="mt-6 overflow-hidden rounded-3xl border border-line bg-surface">
-          <div className="hidden grid-cols-[5rem_1fr_8rem_11rem_10rem_7rem] gap-4 border-b border-line px-5 py-3 text-xs font-semibold uppercase tracking-wide text-ink-soft xl:grid">
+          <div className="hidden grid-cols-[4.5rem_1fr_7.5rem_10.5rem_11.5rem_7rem] gap-4 border-b border-line px-5 py-3 text-xs font-semibold uppercase tracking-caps text-ink-soft xl:grid">
             <span>N°</span>
             <span>Client</span>
             <span>Créée le</span>
@@ -251,7 +251,7 @@ export default async function AdminOrdersPage({
                     </div>
 
                     {/* Grand écran (le tableau a besoin d'environ 800 px) */}
-                    <div className="hidden grid-cols-[5rem_1fr_8rem_11rem_10rem_7rem] items-center gap-4 text-sm xl:grid">
+                    <div className="hidden grid-cols-[4.5rem_1fr_7.5rem_10.5rem_11.5rem_7rem] items-center gap-4 text-sm xl:grid">
                       <span className="font-medium text-ink">
                         {order.order_number}
                       </span>
@@ -272,7 +272,7 @@ export default async function AdminOrdersPage({
                       </span>
                       <span>
                         <span
-                          className={`rounded-full px-3 py-1 text-xs font-semibold ${badge.badge}`}
+                          className={`justify-self-start whitespace-nowrap rounded-full px-3 py-1 text-xs font-semibold ${badge.badge}`}
                         >
                           {badge.label}
                         </span>

@@ -79,7 +79,7 @@ export default async function MyOrdersPage() {
             </p>
             <Link
               href="/commander"
-              className="mt-7 inline-flex h-12 items-center rounded-full border-2 border-ink bg-cocoa px-8 font-display text-sm uppercase tracking-wide text-cream transition-transform motion-safe:active:scale-95"
+              className="mt-7 inline-flex h-12 items-center rounded-full border-2 border-ink bg-cocoa px-8 font-display text-sm uppercase tracking-caps text-cream transition-transform motion-safe:active:scale-95"
             >
               Découvrir nos gâteaux
             </Link>

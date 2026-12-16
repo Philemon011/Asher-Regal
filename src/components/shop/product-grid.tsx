@@ -165,7 +165,7 @@ export function ProductGrid({
                 type="button"
                 aria-pressed={active}
                 onClick={() => setFilterId(category.id)}
-                className={`shrink-0 rounded-full border px-5 py-2.5 font-display text-sm uppercase tracking-wide transition-colors ${
+                className={`shrink-0 rounded-full border px-5 py-2.5 font-display text-sm uppercase tracking-caps transition-colors ${
                   active
                     ? "border-ink bg-cocoa text-cream"
                     : "border-line bg-surface text-ink hover:bg-rose/60"

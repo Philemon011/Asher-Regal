@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
 import { Bell, CheckCheck } from "lucide-react";
+import { NotificationIcon } from "@/components/notifications/notification-icon";
 import { createClient } from "@/lib/supabase/client";
 
 type Audience = "customer" | "admin";
@@ -11,6 +12,7 @@ type Audience = "customer" | "admin";
 type Notification = {
   id: string;
   order_id: string | null;
+  support_request_id: string | null;
   kind: string;
   title: string;
   body: string;
@@ -19,7 +21,7 @@ type Notification = {
 };
 
 const PAGE = 20;
-const COLUMNS = "id, order_id, kind, title, body, read_at, created_at";
+const COLUMNS = "id, order_id, support_request_id, kind, title, body, read_at, created_at";
 
 // Un seul client navigateur pour toute la page.
 let browserClient: ReturnType<typeof createClient> | null = null;
@@ -220,6 +222,11 @@ export function NotificationBell({
   }
 
   function hrefFor(item: Notification) {
+    if (item.support_request_id) {
+      return audience === "admin"
+        ? `/admin/reclamations/${item.support_request_id}`
+        : `/compte/demandes/${item.support_request_id}`;
+    }
     if (!item.order_id) return audience === "admin" ? "/admin" : "/compte/commandes";
     return audience === "admin"
       ? `/admin/commandes/${item.order_id}`
@@ -313,12 +320,7 @@ export function NotificationBell({
                         item.read_at ? "" : "bg-peach/50"
                       }`}
                     >
-                      <span
-                        aria-hidden="true"
-                        className={`mt-1.5 size-2 shrink-0 rounded-full ${
-                          item.read_at ? "bg-transparent" : "bg-accent"
-                        }`}
-                      />
+                      <NotificationIcon kind={item.kind} unread={!item.read_at} />
                       <span className="min-w-0 flex-1">
                         <span
                           className={`block text-sm text-ink ${

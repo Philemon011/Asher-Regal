@@ -9,7 +9,7 @@ const field =
   "h-12 w-full rounded-2xl border bg-surface px-4 text-base text-ink outline-none transition placeholder:text-ink-soft/50 focus:border-ink focus:ring-4 focus:ring-accent/30";
 
 const labelClass =
-  "mb-2 block text-xs font-semibold uppercase tracking-wide text-ink";
+  "mb-2 block text-xs font-semibold uppercase tracking-caps text-ink";
 
 export function ZoneCreateForm() {
   const [state, formAction, pending] = useActionState<ZoneFormState, FormData>(

@@ -44,7 +44,7 @@ export function PickupSettingsForm({
       <div>
         <label
           htmlFor="pickupInstructions"
-          className="mb-2 block text-xs font-semibold uppercase tracking-wide text-ink"
+          className="mb-2 block text-xs font-semibold uppercase tracking-caps text-ink"
         >
           Où et comment retirer la commande
         </label>

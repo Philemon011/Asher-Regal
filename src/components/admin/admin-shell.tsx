@@ -38,13 +38,13 @@ const NAV: NavItem[] = [
   { href: "/admin/categories", label: "Catégories", icon: Tags, ready: true },
   { href: "/admin/livraison", label: "Livraison", icon: Truck, ready: true },
   { href: "/admin/clients", label: "Clients", icon: Users, ready: true },
-  { href: "/admin/reclamations", label: "Réclamations", icon: LifeBuoy, ready: false },
+  { href: "/admin/reclamations", label: "Réclamations", icon: LifeBuoy, ready: true },
     { href: "/admin/reglages", label: "Réglages", icon: Settings, ready: true },
 ];
 
 function Brand() {
   return (
-    <div className="px-3">
+    <div className="flex flex-col items-center px-3 text-center">
       <Link href="/admin" className="block w-fit">
         <Image
           src="/logo.png"
@@ -54,7 +54,7 @@ function Brand() {
           className="h-14 w-auto"
         />
       </Link>
-      <p className="text-xs text-ink-soft">Administration</p>
+      <p className="mt-1 text-xs text-ink-soft">Administration</p>
     </div>
   );
 }
@@ -84,7 +84,7 @@ function NavList({
             >
               <Icon className="size-5" aria-hidden="true" />
               <span className="flex-1">{item.label}</span>
-              <span className="rounded-full bg-line px-2 py-0.5 text-[10px] font-medium uppercase tracking-wide">
+              <span className="rounded-full bg-line px-2 py-0.5 text-[10px] font-medium uppercase tracking-caps">
                 Bientôt
               </span>
             </div>

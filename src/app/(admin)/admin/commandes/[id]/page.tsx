@@ -284,7 +284,7 @@ export default async function AdminOrderDetailPage({
             </div>
             <dl className="mt-4 grid gap-5 text-sm sm:grid-cols-2">
               <div>
-                <dt className="text-xs font-semibold uppercase tracking-wide text-ink-soft">
+                <dt className="text-xs font-semibold uppercase tracking-caps text-ink-soft">
                   Nom
                 </dt>
                 <dd className="mt-1 text-ink">
@@ -292,7 +292,7 @@ export default async function AdminOrderDetailPage({
                 </dd>
               </div>
               <div>
-                <dt className="text-xs font-semibold uppercase tracking-wide text-ink-soft">
+                <dt className="text-xs font-semibold uppercase tracking-caps text-ink-soft">
                   Téléphone
                 </dt>
                 <dd className="mt-1">
@@ -306,7 +306,7 @@ export default async function AdminOrderDetailPage({
                 </dd>
               </div>
                             <div className="sm:col-span-2">
-                <dt className="text-xs font-semibold uppercase tracking-wide text-ink-soft">
+                <dt className="text-xs font-semibold uppercase tracking-caps text-ink-soft">
                   {order.fulfillment === "pickup" ? "Réception" : "Adresse"}
                 </dt>
                 <dd className="mt-1 whitespace-pre-line text-ink">
@@ -316,7 +316,7 @@ export default async function AdminOrderDetailPage({
                 </dd>
               </div>
               <div className="sm:col-span-2">
-                <dt className="text-xs font-semibold uppercase tracking-wide text-ink-soft">
+                <dt className="text-xs font-semibold uppercase tracking-caps text-ink-soft">
                   Quand
                 </dt>
                 <dd className="mt-1 text-lg font-medium text-ink first-letter:uppercase">
@@ -327,7 +327,7 @@ export default async function AdminOrderDetailPage({
               </div>
               {order.notes && (
                 <div className="sm:col-span-2">
-                  <dt className="text-xs font-semibold uppercase tracking-wide text-ink-soft">
+                  <dt className="text-xs font-semibold uppercase tracking-caps text-ink-soft">
                     Notes du client
                   </dt>
                   <dd className="mt-1 whitespace-pre-line text-ink">

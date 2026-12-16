@@ -67,7 +67,7 @@ function Field({
     <div>
       <label
         htmlFor={htmlFor}
-        className="mb-2 block text-xs font-semibold uppercase tracking-wide text-ink"
+        className="mb-2 block text-xs font-semibold uppercase tracking-caps text-ink"
       >
         {label}
       </label>
@@ -209,7 +209,7 @@ function EmptyState() {
       </p>
       <Link
         href="/commander"
-        className="mt-7 inline-flex h-12 items-center rounded-full border-2 border-ink bg-cocoa px-8 font-display text-sm uppercase tracking-wide text-cream transition-transform motion-safe:active:scale-95"
+        className="mt-7 inline-flex h-12 items-center rounded-full border-2 border-ink bg-cocoa px-8 font-display text-sm uppercase tracking-caps text-cream transition-transform motion-safe:active:scale-95"
       >
         Choisir mes gâteaux
       </Link>
@@ -372,7 +372,7 @@ export function CheckoutForm({
         <div className="rounded-2xl bg-rose/50 px-5 py-4">
           <div className="flex items-center justify-between gap-4">
             <div>
-              <p className="text-xs font-medium uppercase tracking-[0.18em] text-ink-soft">
+              <p className="text-xs font-medium uppercase tracking-caps text-ink-soft">
                 {count} gâteau{count > 1 ? "x" : ""} · à payer par Mobile Money
               </p>
               <p className="whitespace-nowrap font-display text-xl text-ink">
@@ -412,7 +412,7 @@ export function CheckoutForm({
         >
           {/* Comment recevoir la commande */}
           <fieldset>
-            <legend className="mb-2 block text-xs font-semibold uppercase tracking-wide text-ink">
+            <legend className="mb-2 block text-xs font-semibold uppercase tracking-caps text-ink">
               Comment souhaitez-vous la recevoir ?
             </legend>
 
@@ -487,7 +487,7 @@ export function CheckoutForm({
           )}
 
           <fieldset>
-            <legend className="mb-2 block text-xs font-semibold uppercase tracking-wide text-ink">
+            <legend className="mb-2 block text-xs font-semibold uppercase tracking-caps text-ink">
               Commande au nom de
             </legend>
             <div className="grid gap-3 sm:grid-cols-2">
@@ -701,7 +701,7 @@ export function CheckoutForm({
           <button
             type="submit"
             disabled={isSubmitting || redirecting}
-            className="group flex h-14 w-full items-center justify-center gap-2 rounded-full border-2 border-ink bg-cocoa px-4 font-display text-base uppercase tracking-wide text-cream shadow-[0_10px_28px_-14px_rgba(74,52,52,0.6)] transition-transform motion-safe:active:scale-95 disabled:opacity-70"
+            className="group flex h-14 w-full items-center justify-center gap-2 rounded-full border-2 border-ink bg-cocoa px-4 font-display text-base uppercase tracking-caps text-cream shadow-[0_10px_28px_-14px_rgba(74,52,52,0.6)] transition-transform motion-safe:active:scale-95 disabled:opacity-70"
           >
             {isSubmitting ? (
               <>

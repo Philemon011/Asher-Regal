@@ -1,7 +1,8 @@
 "use client";
 
-import { useActionState, useState, type FormEvent } from "react";
+import { useActionState, useRef, useState } from "react";
 import { LoaderCircle } from "lucide-react";
+import { Select } from "@/components/ui/select";
 import { updateSchedule } from "@/app/(admin)/admin/reglages/actions";
 import {
   SLOT_STEPS,
@@ -15,9 +16,19 @@ const field =
   "h-12 w-full rounded-2xl border bg-surface px-4 text-base text-ink outline-none transition focus:border-ink focus:ring-4 focus:ring-accent/30";
 
 const labelClass =
-  "mb-2 block text-xs font-semibold uppercase tracking-wide text-ink";
+  "mb-2 block text-xs font-semibold uppercase tracking-caps text-ink";
 
-const HOURS = Array.from({ length: 24 }, (_, hour) => hour);
+const HOUR_OPTIONS = Array.from({ length: 24 }, (_, hour) => ({
+  value: String(hour),
+  label: `${String(hour).padStart(2, "0")}h`,
+}));
+
+const STEP_OPTIONS = SLOT_STEPS.map((step) => ({
+  value: String(step),
+  label: step === 60 ? "1 heure" : `${step} minutes`,
+}));
+
+type SlotField = "firstHour" | "lastHour" | "stepMinutes";
 
 function previewOf(first: number, last: number, step: number) {
   const slots = buildTimeSlots(first, last, step);
@@ -45,21 +56,20 @@ export function ScheduleForm({ initial }: { initial: ScheduleValues }) {
     )
   );
 
-  function onChange(event: FormEvent<HTMLFormElement>) {
-    const data = new FormData(event.currentTarget);
-    setPreview(
-      previewOf(
-        Number(data.get("firstHour")),
-        Number(data.get("lastHour")),
-        Number(data.get("stepMinutes"))
-      )
-    );
+  // `changed` : la valeur qui vient d'être choisie (le champ caché du
+  // formulaire n'est mis à jour qu'au rendu suivant).
+  const formRef = useRef<HTMLFormElement>(null);
+  function recompute(changed: Partial<Record<SlotField, string>> = {}) {
+    const data = formRef.current ? new FormData(formRef.current) : null;
+    const read = (key: SlotField) => Number(changed[key] ?? data?.get(key));
+    setPreview(previewOf(read("firstHour"), read("lastHour"), read("stepMinutes")));
   }
 
   return (
     <form
+      ref={formRef}
       action={formAction}
-      onChange={onChange}
+      onChange={() => recompute()}
       noValidate
       className="space-y-8"
     >
@@ -121,18 +131,14 @@ export function ScheduleForm({ initial }: { initial: ScheduleValues }) {
             <label htmlFor="firstHour" className={labelClass}>
               Première heure
             </label>
-            <select
+            <Select
               id="firstHour"
               name="firstHour"
-              defaultValue={values.firstHour}
-              className={`${field} ${errors.firstHour ? "border-red-400" : "border-line"}`}
-            >
-              {HOURS.map((hour) => (
-                <option key={hour} value={hour}>
-                  {String(hour).padStart(2, "0")}h
-                </option>
-              ))}
-            </select>
+              defaultValue={String(values.firstHour)}
+              invalid={!!errors.firstHour}
+              options={HOUR_OPTIONS}
+              onValueChange={(next) => recompute({ firstHour: next })}
+            />
             {errors.firstHour && (
               <p role="alert" className="mt-2 text-sm text-red-700">
                 {errors.firstHour}
@@ -144,18 +150,14 @@ export function ScheduleForm({ initial }: { initial: ScheduleValues }) {
             <label htmlFor="lastHour" className={labelClass}>
               Dernière heure
             </label>
-            <select
+            <Select
               id="lastHour"
               name="lastHour"
-              defaultValue={values.lastHour}
-              className={`${field} ${errors.lastHour ? "border-red-400" : "border-line"}`}
-            >
-              {HOURS.map((hour) => (
-                <option key={hour} value={hour}>
-                  {String(hour).padStart(2, "0")}h
-                </option>
-              ))}
-            </select>
+              defaultValue={String(values.lastHour)}
+              invalid={!!errors.lastHour}
+              options={HOUR_OPTIONS}
+              onValueChange={(next) => recompute({ lastHour: next })}
+            />
             {errors.lastHour && (
               <p role="alert" className="mt-2 text-sm text-red-700">
                 {errors.lastHour}
@@ -167,18 +169,14 @@ export function ScheduleForm({ initial }: { initial: ScheduleValues }) {
             <label htmlFor="stepMinutes" className={labelClass}>
               Un créneau toutes les
             </label>
-            <select
+            <Select
               id="stepMinutes"
               name="stepMinutes"
-              defaultValue={values.stepMinutes}
-              className={`${field} ${errors.stepMinutes ? "border-red-400" : "border-line"}`}
-            >
-              {SLOT_STEPS.map((step) => (
-                <option key={step} value={step}>
-                  {step === 60 ? "1 heure" : `${step} minutes`}
-                </option>
-              ))}
-            </select>
+              defaultValue={String(values.stepMinutes)}
+              invalid={!!errors.stepMinutes}
+              options={STEP_OPTIONS}
+              onValueChange={(next) => recompute({ stepMinutes: next })}
+            />
             {errors.stepMinutes && (
               <p role="alert" className="mt-2 text-sm text-red-700">
                 {errors.stepMinutes}

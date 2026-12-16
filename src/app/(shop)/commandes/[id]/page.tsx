@@ -181,7 +181,7 @@ export default async function OrderConfirmationPage({
 
           <dl className="mt-6 grid gap-4 border-t border-line pt-6 text-sm sm:grid-cols-2">
             <div>
-              <dt className="text-xs font-semibold uppercase tracking-wide text-ink-soft">
+              <dt className="text-xs font-semibold uppercase tracking-caps text-ink-soft">
                 Au nom de
               </dt>
               <dd className="mt-1 text-ink">
@@ -189,13 +189,13 @@ export default async function OrderConfirmationPage({
               </dd>
             </div>
             <div>
-              <dt className="text-xs font-semibold uppercase tracking-wide text-ink-soft">
+              <dt className="text-xs font-semibold uppercase tracking-caps text-ink-soft">
                 Téléphone
               </dt>
               <dd className="mt-1 text-ink">{order.phone}</dd>
             </div>
                         <div className="sm:col-span-2">
-              <dt className="text-xs font-semibold uppercase tracking-wide text-ink-soft">
+              <dt className="text-xs font-semibold uppercase tracking-caps text-ink-soft">
                 {order.fulfillment === "pickup" ? "Réception" : "Adresse"}
               </dt>
               <dd className="mt-1 whitespace-pre-line text-ink">
@@ -205,7 +205,7 @@ export default async function OrderConfirmationPage({
               </dd>
             </div>
             <div>
-              <dt className="text-xs font-semibold uppercase tracking-wide text-ink-soft">
+              <dt className="text-xs font-semibold uppercase tracking-caps text-ink-soft">
                 Quand
               </dt>
               <dd className="mt-1 text-ink first-letter:uppercase">
@@ -216,7 +216,7 @@ export default async function OrderConfirmationPage({
             </div>
             {order.is_gift && (
               <div>
-                <dt className="text-xs font-semibold uppercase tracking-wide text-ink-soft">
+                <dt className="text-xs font-semibold uppercase tracking-caps text-ink-soft">
                   Message sur le gâteau
                 </dt>
                 <dd className="mt-1 whitespace-pre-line text-ink">
@@ -226,7 +226,7 @@ export default async function OrderConfirmationPage({
             )}
             {order.notes && (
               <div className="sm:col-span-2">
-                <dt className="text-xs font-semibold uppercase tracking-wide text-ink-soft">
+                <dt className="text-xs font-semibold uppercase tracking-caps text-ink-soft">
                   Notes
                 </dt>
                 <dd className="mt-1 whitespace-pre-line text-ink">
@@ -316,17 +316,27 @@ export default async function OrderConfirmationPage({
                 <div className="mt-8 flex flex-col items-center justify-center gap-3 sm:flex-row">
           <Link
             href="/compte/commandes"
-            className="inline-flex h-12 items-center rounded-full border-2 border-ink bg-cocoa px-8 font-display text-sm uppercase tracking-wide text-cream transition-transform motion-safe:active:scale-95"
+            className="inline-flex h-12 items-center rounded-full border-2 border-ink bg-cocoa px-8 font-display text-sm uppercase tracking-caps text-cream transition-transform motion-safe:active:scale-95"
           >
             Mes commandes
           </Link>
           <Link
             href="/commander"
-            className="inline-flex h-12 items-center rounded-full border-2 border-ink px-8 font-display text-sm uppercase tracking-wide text-ink transition-colors hover:bg-rose/60"
+            className="inline-flex h-12 items-center rounded-full border-2 border-ink px-8 font-display text-sm uppercase tracking-caps text-ink transition-colors hover:bg-rose/60"
           >
             Retour aux gâteaux
           </Link>
         </div>
+
+        <p className="mt-6 text-center text-sm text-ink-soft">
+          Un souci avec cette commande ?{" "}
+          <Link
+            href={`/aide?type=complaint&commande=${order.id}`}
+            className="font-medium text-ink underline underline-offset-4"
+          >
+            Écrivez-nous
+          </Link>
+        </p>
 
       </div>
     </section>

@@ -33,7 +33,7 @@ export function Hero() {
         <div className="text-center lg:text-left">
           <motion.p
             variants={item}
-            className="inline-flex rounded-full border border-line bg-surface px-4 py-1.5 text-xs font-medium tracking-wide text-ink-soft"
+            className="inline-flex rounded-full border border-line bg-surface px-4 py-1.5 text-xs font-medium tracking-caps text-ink-soft"
           >
             Faits maison, avec amour
           </motion.p>

@@ -168,13 +168,13 @@ export default async function AdminCustomerPage({
         <h2 className="text-lg font-semibold text-ink">Informations</h2>
         <dl className="mt-4 grid gap-5 text-sm sm:grid-cols-2">
           <div>
-            <dt className="text-xs font-semibold uppercase tracking-wide text-ink-soft">
+            <dt className="text-xs font-semibold uppercase tracking-caps text-ink-soft">
               Email
             </dt>
             <dd className="mt-1 break-all text-ink">{customer.email}</dd>
           </div>
           <div>
-            <dt className="text-xs font-semibold uppercase tracking-wide text-ink-soft">
+            <dt className="text-xs font-semibold uppercase tracking-caps text-ink-soft">
               Téléphone
             </dt>
             <dd className="mt-1 text-ink">
@@ -182,7 +182,7 @@ export default async function AdminCustomerPage({
             </dd>
           </div>
           <div>
-            <dt className="text-xs font-semibold uppercase tracking-wide text-ink-soft">
+            <dt className="text-xs font-semibold uppercase tracking-caps text-ink-soft">
               Connexion par
             </dt>
             <dd className="mt-1 text-ink">
@@ -192,7 +192,7 @@ export default async function AdminCustomerPage({
             </dd>
           </div>
           <div>
-            <dt className="text-xs font-semibold uppercase tracking-wide text-ink-soft">
+            <dt className="text-xs font-semibold uppercase tracking-caps text-ink-soft">
               Inscrit le
             </dt>
             <dd className="mt-1 text-ink">
@@ -200,7 +200,7 @@ export default async function AdminCustomerPage({
             </dd>
           </div>
           <div>
-            <dt className="text-xs font-semibold uppercase tracking-wide text-ink-soft">
+            <dt className="text-xs font-semibold uppercase tracking-caps text-ink-soft">
               Dernière connexion
             </dt>
             <dd className="mt-1 text-ink">

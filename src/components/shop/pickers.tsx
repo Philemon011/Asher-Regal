@@ -245,7 +245,7 @@ export const DatePicker = forwardRef<
             {WEEKDAYS.map((day) => (
               <span
                 key={day}
-                className="py-1 text-[11px] font-medium uppercase tracking-wide text-ink-soft"
+                className="py-1 text-[11px] font-medium uppercase tracking-caps text-ink-soft"
               >
                 {day}
               </span>

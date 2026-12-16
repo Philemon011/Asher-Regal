@@ -23,6 +23,8 @@
 }
 
 @theme inline {
+  /* Espacement des lettres en capitales : très léger, volontairement serré. */
+  --tracking-caps: 0.01em;
   --color-cream: var(--cream);
   --color-surface: var(--surface);
   --color-line: var(--line);

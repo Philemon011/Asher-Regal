@@ -15,7 +15,7 @@ export function ProductControl({ product }: { product: Product }) {
     return (
       <span
         role="status"
-        className="grid h-12 w-full place-items-center rounded-full border-2 border-ink/25 bg-cream/80 font-display text-sm uppercase tracking-wide text-ink-soft backdrop-blur"
+        className="grid h-12 w-full place-items-center rounded-full border-2 border-ink/25 bg-cream/80 font-display text-sm uppercase tracking-caps text-ink-soft backdrop-blur"
       >
         De retour bientôt
       </span>
@@ -75,7 +75,7 @@ export function ProductControl({ product }: { product: Product }) {
           exit={{ opacity: 0, scale: 0.95, y: 6 }}
           transition={{ duration: 0.18 }}
           aria-label={`Choisir : ${product.name}`}
-          className="h-12 w-full rounded-full border-2 border-ink bg-cream/95 font-display text-sm uppercase tracking-wide text-ink backdrop-blur motion-safe:active:scale-95"
+          className="h-12 w-full rounded-full border-2 border-ink bg-cream/95 font-display text-sm uppercase tracking-caps text-ink backdrop-blur motion-safe:active:scale-95"
         >
           Choisir
         </motion.button>

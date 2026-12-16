@@ -63,7 +63,7 @@ export function HowItWorks() {
       >
         <div className="mx-auto max-w-6xl">
           <div className="mx-auto max-w-xl text-center">
-            <p className="text-xs font-medium uppercase tracking-[0.2em] text-ink-soft">
+            <p className="text-xs font-medium uppercase tracking-caps text-ink-soft">
               Simple et rapide
             </p>
             <h2 className="mt-3 font-display text-3xl uppercase text-ink sm:text-5xl">

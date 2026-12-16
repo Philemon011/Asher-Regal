@@ -12,7 +12,7 @@ const inputClass = (hasError: boolean) =>
   }`;
 
 const labelClass =
-  "mb-2 block text-xs font-semibold uppercase tracking-wide text-ink";
+  "mb-2 block text-xs font-semibold uppercase tracking-caps text-ink";
 
 export function AuthForm({
   mode,
@@ -188,7 +188,7 @@ export function AuthForm({
         <button
           type="submit"
           disabled={pending}
-          className="flex h-14 w-full items-center justify-center gap-2 rounded-full border-2 border-ink bg-cocoa font-display text-base uppercase tracking-wide text-cream shadow-[0_10px_28px_-14px_rgba(74,52,52,0.6)] transition-transform motion-safe:active:scale-95 disabled:opacity-70"
+          className="flex h-14 w-full items-center justify-center gap-2 rounded-full border-2 border-ink bg-cocoa font-display text-base uppercase tracking-caps text-cream shadow-[0_10px_28px_-14px_rgba(74,52,52,0.6)] transition-transform motion-safe:active:scale-95 disabled:opacity-70"
         >
           {pending ? (
             <>

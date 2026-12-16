@@ -67,7 +67,7 @@ export function CartBar({ products }: { products: Product[] }) {
 
               <Link
                 href="/commander/recapitulatif"
-                className="group inline-flex h-12 shrink-0 items-center gap-2 rounded-full bg-cream px-4 font-display text-sm uppercase tracking-wide text-ink transition-transform motion-safe:active:scale-95 sm:px-5"
+                className="group inline-flex h-12 shrink-0 items-center gap-2 rounded-full bg-cream px-4 font-display text-sm uppercase tracking-caps text-ink transition-transform motion-safe:active:scale-95 sm:px-5"
               >
                 <ShoppingBag className="size-4" aria-hidden="true" />
                 Acheter

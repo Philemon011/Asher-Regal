@@ -10,6 +10,7 @@ import {
   PAYMENT_PROOF_BUCKET,
   type MomoOperator,
 } from "@/lib/payment";
+import { randomName } from "@/lib/random-name";
 import { createClient } from "@/lib/supabase/client";
 
 type Props = {
@@ -22,14 +23,6 @@ type Props = {
   accountName: string;
   rejected: boolean;
 };
-
-// Nom de fichier aléatoire. crypto.randomUUID() n'existe qu'en https (ou sur
-// localhost) : sur un téléphone en http://192.168…, il est absent.
-function randomName() {
-  const bytes = new Uint8Array(16);
-  crypto.getRandomValues(bytes);
-  return Array.from(bytes, (byte) => byte.toString(16).padStart(2, "0")).join("");
-}
 
 function CopyButton({ value, label }: { value: string; label: string }) {
   const [copied, setCopied] = useState(false);
@@ -200,7 +193,7 @@ export function MomoPayment({
                 className={`flex flex-wrap items-center justify-between gap-x-3 gap-y-2 rounded-2xl p-4 ${MOMO_OPERATORS[item.operator].tint}`}
               >
                 <div className="min-w-0">
-                  <p className="text-xs font-semibold uppercase tracking-wide text-ink-soft">
+                  <p className="text-xs font-semibold uppercase tracking-caps text-ink-soft">
                     {MOMO_OPERATORS[item.operator].label}
                   </p>
                   <p className="mt-0.5 whitespace-nowrap text-base font-semibold text-ink">
@@ -242,7 +235,7 @@ export function MomoPayment({
           <form onSubmit={onSubmit} noValidate className="mt-3 space-y-4">
             {numbers.length > 1 && (
               <fieldset>
-                <legend className="mb-2 text-xs font-semibold uppercase tracking-wide text-ink">
+                <legend className="mb-2 text-xs font-semibold uppercase tracking-caps text-ink">
                   Réseau utilisé
                 </legend>
                 <div className="grid grid-cols-2 gap-3">
@@ -311,7 +304,7 @@ export function MomoPayment({
             <button
               type="submit"
               disabled={pending}
-              className="inline-flex h-12 w-full items-center justify-center gap-2 rounded-full border-2 border-ink bg-cocoa px-8 font-display text-sm uppercase tracking-wide text-cream transition-transform motion-safe:active:scale-95 disabled:opacity-70 sm:w-auto"
+              className="inline-flex h-12 w-full items-center justify-center gap-2 rounded-full border-2 border-ink bg-cocoa px-8 font-display text-sm uppercase tracking-caps text-cream transition-transform motion-safe:active:scale-95 disabled:opacity-70 sm:w-auto"
             >
               {pending && (
                 <LoaderCircle

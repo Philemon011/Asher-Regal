@@ -31,7 +31,7 @@ export function WelcomePanel() {
         {hydrated ? (
           <Link
             href={hasCart ? "/commander/informations" : "/commander"}
-            className="inline-flex h-14 w-full items-center justify-center rounded-full border-2 border-ink bg-cocoa px-6 font-display text-base uppercase tracking-wide text-cream shadow-[0_10px_28px_-14px_rgba(74,52,52,0.6)] transition-transform motion-safe:active:scale-95"
+            className="inline-flex h-14 w-full items-center justify-center rounded-full border-2 border-ink bg-cocoa px-6 font-display text-base uppercase tracking-caps text-cream shadow-[0_10px_28px_-14px_rgba(74,52,52,0.6)] transition-transform motion-safe:active:scale-95"
           >
             {hasCart ? "Reprendre ma commande" : "Découvrir nos gâteaux"}
           </Link>
