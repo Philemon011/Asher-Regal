@@ -158,9 +158,7 @@ export default function PrivacyPage() {
               >
                 Nous écrire
               </Link>
-              . Nous vous répondons dans les meilleurs délais. Vous pouvez aussi
-              adresser une réclamation à l&apos;Autorité de Protection des
-              Données à caractère Personnel (APDP) du Bénin.
+              . Nous vous répondons dans les meilleurs délais.
             </p>
           </Section>
 
