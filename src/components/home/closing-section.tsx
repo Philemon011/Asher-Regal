@@ -1,6 +1,7 @@
 "use client";
 
 import Image from "next/image";
+import Link from "next/link";
 import { MotionConfig, motion } from "motion/react";
 import { OrderButton } from "@/components/home/order-button";
 
@@ -61,7 +62,13 @@ export function ClosingSection() {
 
         <p className="mx-auto mt-16 max-w-4xl border-t border-line pt-6 text-center text-xs text-ink-soft">
           © {YEAR} Asher Regal · Gâteaux faits maison à
-          Cotonou
+          Cotonou ·{" "}
+          <Link
+            href="/confidentialite"
+            className="underline underline-offset-4 transition-colors hover:text-ink"
+          >
+            Politique de confidentialité
+          </Link>
         </p>
       </section>
     </MotionConfig>
