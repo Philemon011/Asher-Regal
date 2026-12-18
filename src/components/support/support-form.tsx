@@ -11,6 +11,7 @@ import {
   usePickedPhotos,
 } from "@/components/support/photo-picker";
 import { Select } from "@/components/ui/select";
+import { isValidPhone } from "@/lib/schemas/checkout";
 import {
   SUPPORT_BODY_MAX,
   SUPPORT_SUBJECT_MAX,
@@ -36,24 +37,30 @@ const ERRORS: Record<string, string> = {
   unknown: "Une erreur est survenue. Réessayez dans un instant.",
 };
 
-type Errors = Partial<Record<"type" | "order" | "subject" | "body", string>>;
+type Errors = Partial<
+  Record<"type" | "order" | "subject" | "body" | "name" | "phone", string>
+>;
 
 export function SupportForm({
   userId,
   orders,
   initialType,
   initialOrderId,
+  askContact = false,
 }: {
   userId: string;
   orders: OrderOption[];
   initialType: SupportType | null;
   initialOrderId: string | null;
+  askContact?: boolean;
 }) {
   const router = useRouter();
   const [type, setType] = useState<SupportType | null>(initialType);
   const [orderId, setOrderId] = useState(initialOrderId ?? "");
   const [subject, setSubject] = useState("");
   const [body, setBody] = useState("");
+  const [contactName, setContactName] = useState("");
+  const [contactPhone, setContactPhone] = useState("");
   const [errors, setErrors] = useState<Errors>({});
   const [error, setError] = useState<string | null>(null);
   const [pending, setPending] = useState(false);
@@ -71,6 +78,10 @@ export function SupportForm({
     if (needsOrder && !orderId) next.order = "Choisissez la commande concernée.";
     if (subject.trim().length < 3) next.subject = "Indiquez un sujet (3 caractères minimum).";
     if (body.trim().length < 10) next.body = "Décrivez votre demande (10 caractères minimum).";
+    if (askContact && contactName.trim().length < 2) next.name = "Indiquez votre nom.";
+    if (askContact && !isValidPhone(contactPhone.trim())) {
+      next.phone = "Entrez un numéro valide, par exemple 01 64 00 00 00.";
+    }
     setErrors(next);
     if (Object.keys(next).length > 0 || !type) return;
 
@@ -88,6 +99,8 @@ export function SupportForm({
         subject: subject.trim(),
         body: body.trim(),
         attachments: uploaded.paths,
+        contactName: askContact ? contactName.trim() : undefined,
+        contactPhone: askContact ? contactPhone.trim() : undefined,
       });
 
       if (!result.ok) {
@@ -235,6 +248,60 @@ export function SupportForm({
           </span>
         </div>
       </div>
+
+      {askContact && (
+        <fieldset>
+          <legend className={labelClass}>Pour vous répondre</legend>
+          <div className="grid gap-3 sm:grid-cols-2">
+            <div>
+              <label htmlFor="support-name" className="sr-only">
+                Votre nom
+              </label>
+              <input
+                id="support-name"
+                type="text"
+                autoComplete="name"
+                value={contactName}
+                maxLength={120}
+                onChange={(event) => setContactName(event.target.value)}
+                placeholder="Votre nom"
+                aria-invalid={!!errors.name}
+                className={`${field} h-12 ${errors.name ? "border-red-400" : "border-line"}`}
+              />
+              {errors.name && (
+                <p role="alert" className="mt-2 text-sm text-red-700">
+                  {errors.name}
+                </p>
+              )}
+            </div>
+            <div>
+              <label htmlFor="support-phone" className="sr-only">
+                Votre téléphone
+              </label>
+              <input
+                id="support-phone"
+                type="tel"
+                inputMode="tel"
+                autoComplete="tel"
+                value={contactPhone}
+                maxLength={20}
+                onChange={(event) => setContactPhone(event.target.value)}
+                placeholder="Téléphone"
+                aria-invalid={!!errors.phone}
+                className={`${field} h-12 ${errors.phone ? "border-red-400" : "border-line"}`}
+              />
+              {errors.phone && (
+                <p role="alert" className="mt-2 text-sm text-red-700">
+                  {errors.phone}
+                </p>
+              )}
+            </div>
+          </div>
+          <p className="mt-2 text-xs text-ink-soft">
+            Vous verrez aussi notre réponse ici, sur ce téléphone.
+          </p>
+        </fieldset>
+      )}
 
       <div>
         <p className={labelClass}>Photos</p>

@@ -24,6 +24,7 @@ type OrderRow = {
   first_name: string;
   last_name: string;
   phone: string;
+  is_guest: boolean;
   scheduled_for: string | null;
   created_at: string;
   is_gift: boolean;
@@ -87,7 +88,7 @@ export default async function AdminOrdersPage({
   let query = supabase
     .from("orders")
     .select(
-      "id, order_number, status, payment_proof_status, total, first_name, last_name, phone, scheduled_for, created_at, is_gift",
+      "id, order_number, status, payment_proof_status, total, first_name, last_name, phone, scheduled_for, created_at, is_gift, is_guest",
       { count: "exact" }
     )
     .order("created_at", { ascending: false })
@@ -229,6 +230,7 @@ export default async function AdminOrdersPage({
                         <p className="font-medium text-ink">
                           N° {order.order_number} · {order.first_name}{" "}
                           {order.last_name}
+                          {order.is_guest && <span className="ml-2 inline-block rounded-full bg-lavender px-2 py-0.5 align-middle text-[11px] font-semibold text-ink">Invité</span>}
                         </p>
                         <span
                           className={`shrink-0 rounded-full px-3 py-1 text-xs font-semibold ${badge.badge}`}
@@ -258,6 +260,7 @@ export default async function AdminOrdersPage({
                       <span className="min-w-0">
                         <span className="block truncate font-medium text-ink">
                           {order.first_name} {order.last_name}
+                          {order.is_guest && <span className="ml-2 inline-block rounded-full bg-lavender px-2 py-0.5 align-middle text-[11px] font-semibold text-ink">Invité</span>}
                         </span>
                         <span className="block text-xs text-ink-soft">
                           {order.phone}

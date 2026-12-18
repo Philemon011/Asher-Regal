@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { redirect } from "next/navigation";
 import { HeartHandshake } from "lucide-react";
+import { GuestChoice } from "@/components/auth/guest-choice";
 import { SupportForm, type OrderOption } from "@/components/support/support-form";
 import { formatPrice } from "@/lib/catalog";
 import { isSupportType } from "@/lib/support";
@@ -41,7 +41,29 @@ export default async function SupportPage({
     if (type) back.set("type", type);
     if (orderParam) back.set("commande", orderParam);
     const next = back.size ? `/aide?${back}` : "/aide";
-    redirect(`/connexion?next=${encodeURIComponent(next)}`);
+    return (
+      <section className="px-5 pb-24 pt-10 sm:px-8 sm:pt-16">
+        <div className="mx-auto max-w-2xl">
+          <div className="text-center">
+            <div className="mx-auto grid size-14 place-items-center rounded-2xl bg-rose text-ink">
+              <HeartHandshake className="size-7" aria-hidden="true" />
+            </div>
+            <h1 className="mt-6 font-display text-3xl uppercase leading-tight text-ink sm:text-5xl">
+              Nous écrire
+            </h1>
+            <p className="mx-auto mt-4 max-w-md text-ink-soft">
+              Écrivez-nous sans compte, ou connectez-vous pour retrouver vos
+              commandes.
+            </p>
+          </div>
+          <GuestChoice
+            next={next}
+            guestTitle="Continuer sans compte"
+            guestText="Laissez votre nom et votre téléphone, nous vous répondons."
+          />
+        </div>
+      </section>
+    );
   }
 
   const { data, error } = await supabase
@@ -93,6 +115,7 @@ export default async function SupportPage({
             orders={orders}
             initialType={type}
             initialOrderId={initialOrderId}
+            askContact={user.is_anonymous === true}
           />
         </div>
       </div>

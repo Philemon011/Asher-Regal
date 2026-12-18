@@ -15,6 +15,7 @@ import {
   type PaymentProofStatus,
 } from "@/lib/payment";
 import { getMomoNumbers } from "@/lib/payment.server";
+import { GuestSaveBanner } from "@/components/auth/guest-save-banner";
 import { createClient } from "@/lib/supabase/server";
 
 export const metadata: Metadata = {
@@ -129,6 +130,8 @@ export default async function OrderConfirmationPage({
             bien enregistrée.
           </p>
         </div>
+
+        {user.is_anonymous && <GuestSaveBanner orderNumber={order.order_number} />}
 
         <div className="mt-10 rounded-3xl border border-line bg-surface p-6 sm:p-8">
           <div className="flex flex-wrap items-center justify-between gap-3">

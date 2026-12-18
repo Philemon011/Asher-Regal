@@ -15,7 +15,7 @@ export function todayInShopTimezone(): string {
   return shopLocalParts(new Date()).isoDate;
 }
 
-function isValidPhone(value: string): boolean {
+export function isValidPhone(value: string): boolean {
   if (!/^\+?[0-9\s]+$/.test(value)) return false;
   const digits = value.replace(/\D/g, "");
   return digits.length >= 8 && digits.length <= 15;
@@ -48,6 +48,14 @@ export function createCheckoutSchema(schedule: Schedule) {
         .refine(
           isValidPhone,
           "Entrez un numéro valide, par exemple 01 64 00 00 00."
+        ),
+      email: z
+        .string()
+        .trim()
+        .max(320, "Cette adresse e-mail est trop longue.")
+        .refine(
+          (value) => value === "" || /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(value),
+          "Entrez une adresse e-mail valide, ou laissez vide."
         ),
       address: z.string().trim().max(300, "Cette adresse est trop longue."),
       notes: z.string().trim().max(500, "Maximum 500 caractères."),

@@ -15,7 +15,15 @@ const links = [
   { href: "/#aide", label: "Besoin d'aide ?" },
 ];
 
-function UserMenu({ email, isAdmin }: { email: string; isAdmin: boolean }) {
+function UserMenu({
+  email,
+  isAdmin,
+  isGuest,
+}: {
+  email: string;
+  isAdmin: boolean;
+  isGuest: boolean;
+}) {
   const [open, setOpen] = useState(false);
   const container = useRef<HTMLDivElement>(null);
 
@@ -88,15 +96,26 @@ function UserMenu({ email, isAdmin }: { email: string; isAdmin: boolean }) {
                 Espace admin
               </Link>
             )}
-            <form action={signOut}>
-              <button
-                type="submit"
+            {isGuest ? (
+              <Link
+                href="/compte/creer"
                 role="menuitem"
-                className="w-full rounded-xl px-3 py-2.5 text-left text-sm font-medium text-ink transition-colors hover:bg-rose/60"
+                onClick={() => setOpen(false)}
+                className="mt-1 block rounded-xl bg-sage/60 px-3 py-2.5 text-sm font-semibold text-ink transition-colors hover:bg-sage"
               >
-                Se déconnecter
-              </button>
-            </form>
+                Créer mon compte
+              </Link>
+            ) : (
+              <form action={signOut}>
+                <button
+                  type="submit"
+                  role="menuitem"
+                  className="w-full rounded-xl px-3 py-2.5 text-left text-sm font-medium text-ink transition-colors hover:bg-rose/60"
+                >
+                  Se déconnecter
+                </button>
+              </form>
+            )}
           </motion.div>
         )}
       </AnimatePresence>
@@ -108,10 +127,12 @@ export function SiteHeader({
   userEmail,
   userId,
   isAdmin,
+  isGuest = false,
 }: {
   userEmail: string | null;
   userId: string | null;
   isAdmin: boolean;
+  isGuest?: boolean;
 }) {
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
@@ -177,7 +198,7 @@ export function SiteHeader({
 
           <div className="flex items-center gap-2 sm:gap-3">
             {userEmail ? (
-                            <UserMenu email={userEmail} isAdmin={isAdmin} />
+                            <UserMenu email={userEmail} isAdmin={isAdmin} isGuest={isGuest} />
             ) : (
               <Link
                 href="/connexion"
@@ -272,14 +293,24 @@ export function SiteHeader({
                         Espace admin
                       </Link>
                     )}
-                    <form action={signOut} className="mt-3">
-                      <button
-                        type="submit"
-                        className="w-full rounded-full border-2 border-ink px-5 py-3.5 text-center font-medium text-ink"
+                    {isGuest ? (
+                      <Link
+                        href="/compte/creer"
+                        onClick={() => setOpen(false)}
+                        className="mt-3 block rounded-full bg-cocoa px-5 py-3.5 text-center font-medium text-cream"
                       >
-                        Se déconnecter
-                      </button>
-                    </form>
+                        Créer mon compte
+                      </Link>
+                    ) : (
+                      <form action={signOut} className="mt-3">
+                        <button
+                          type="submit"
+                          className="w-full rounded-full border-2 border-ink px-5 py-3.5 text-center font-medium text-ink"
+                        >
+                          Se déconnecter
+                        </button>
+                      </form>
+                    )}
                   </div>
                 ) : (
                   <Link

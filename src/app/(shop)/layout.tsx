@@ -11,7 +11,14 @@ export default async function ShopLayout({
   const supabase = await createClient();
   const { data } = await supabase.auth.getClaims();
   const claims = data?.claims;
-  const email = typeof claims?.email === "string" ? claims.email : null;
+  // Invité (session anonyme) : pas d'e-mail, on affiche « Invité ».
+  const isGuest = claims?.is_anonymous === true;
+  const email =
+    typeof claims?.email === "string" && claims.email
+      ? claims.email
+      : isGuest
+        ? "Invité"
+        : null;
   const userId = typeof claims?.sub === "string" ? claims.sub : null;
 
   // Uniquement pour afficher ou non le lien : la vraie protection est dans l'admin.
@@ -28,7 +35,7 @@ export default async function ShopLayout({
   return (
     <>
       <CartHydrator />
-      <SiteHeader userEmail={email} userId={userId} isAdmin={isAdmin} />
+      <SiteHeader userEmail={email} userId={userId} isAdmin={isAdmin} isGuest={isGuest} />
       <main>{children}</main>
     </>
   );

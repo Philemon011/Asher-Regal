@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { redirect } from "next/navigation";
+import { GuestChoice } from "@/components/auth/guest-choice";
 import { CheckoutForm } from "@/components/shop/checkout-form";
 import { CheckoutProgress } from "@/components/shop/checkout-progress";
 import { getCatalog } from "@/lib/catalog.server";
@@ -20,8 +20,24 @@ export default async function InfosPage() {
     data: { user },
   } = await supabase.auth.getUser();
 
+  // Pas connecté : il choisit entre commander en invité et se connecter.
   if (!user) {
-    redirect("/connexion?next=%2Fcommander%2Finformations");
+    return (
+      <section className="px-5 pb-24 pt-10 sm:px-8 sm:pt-16">
+        <div className="mx-auto max-w-5xl">
+          <CheckoutProgress current={3} />
+          <div className="mt-10 text-center">
+            <h1 className="font-display text-3xl uppercase leading-tight text-ink sm:text-5xl">
+              Comment continuer&nbsp;?
+            </h1>
+            <p className="mx-auto mt-4 max-w-md text-ink-soft">
+              Pas besoin de créer un compte pour commander.
+            </p>
+          </div>
+          <GuestChoice next="/commander/informations" />
+        </div>
+      </section>
+    );
   }
 
     const [products, schedule, zonesResult, settingsResult] = await Promise.all([
@@ -73,6 +89,7 @@ export default async function InfosPage() {
           zones={zones}
           pickup={pickup}
           schedule={schedule}
+          guest={user.is_anonymous === true}
         />
       </div>
     </section>

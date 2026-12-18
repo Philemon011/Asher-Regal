@@ -126,5 +126,16 @@ export async function createOrder(input: unknown): Promise<CreateOrderResult> {
   const orderId = (data as { id?: unknown } | null)?.id;
   if (typeof orderId !== "string") return { ok: false, code: "unknown" };
 
+  // E-mail facultatif (invités) : son absence ne bloque jamais la commande.
+  if (customer.email) {
+    const { error: emailError } = await supabase.rpc("set_order_contact_email", {
+      p_order_id: orderId,
+      p_email: customer.email,
+    });
+    if (emailError) {
+      console.error("E-mail de commande non enregistré :", emailError.code);
+    }
+  }
+
   return { ok: true, orderId };
 }

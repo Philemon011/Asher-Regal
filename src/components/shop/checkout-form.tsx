@@ -236,11 +236,13 @@ export function CheckoutForm({
   zones,
   pickup,
   schedule,
+  guest = false,
 }: {
   products: Product[];
   zones: Zone[];
   pickup: { instructions: string } | null;
   schedule: Schedule;
+  guest?: boolean;
 }) {
   const { hydrated, count, total } = useCartSummary(products);
   const router = useRouter();
@@ -270,6 +272,7 @@ export function CheckoutForm({
       firstName: "",
       lastName: "",
       phone: "",
+      email: "",
       address: "",
       notes: "",
       isGift: false,
@@ -552,6 +555,27 @@ export function CheckoutForm({
               {...register("phone")}
             />
           </Field>
+
+          {guest && (
+            <Field
+              label="E-mail (facultatif)"
+              htmlFor="email"
+              error={errors.email}
+              hint="Pour garder une trace de votre commande. Nous ne vous enverrons pas de publicité."
+            >
+              <input
+                id="email"
+                type="email"
+                inputMode="email"
+                autoComplete="email"
+                placeholder="vous@exemple.com"
+                maxLength={320}
+                aria-invalid={!!errors.email}
+                className={inputClass(errors.email)}
+                {...register("email")}
+              />
+            </Field>
+          )}
 
           {fulfillment === "delivery" && (
             <Field

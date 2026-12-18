@@ -5,6 +5,7 @@ import { ArrowRight } from "lucide-react";
 import { formatPrice } from "@/lib/catalog";
 import type { OrderStatus } from "@/lib/order-status";
 import { displayStatus, type PaymentProofStatus } from "@/lib/payment";
+import { GuestSaveBanner } from "@/components/auth/guest-save-banner";
 import { createClient } from "@/lib/supabase/server";
 
 export const metadata: Metadata = {
@@ -28,7 +29,12 @@ const dateFormatter = new Intl.DateTimeFormat("fr-FR", {
   timeZone: "Africa/Porto-Novo",
 });
 
-export default async function MyOrdersPage() {
+export default async function MyOrdersPage({
+  searchParams,
+}: {
+  searchParams: Promise<{ compte?: string }>;
+}) {
+  const { compte } = await searchParams;
   // Vérification réelle auprès de Supabase.
   const supabase = await createClient();
   const {
@@ -68,6 +74,16 @@ export default async function MyOrdersPage() {
             Retrouvez toutes vos commandes et leur avancement.
           </p>
         </div>
+
+        {compte === "cree" && !user.is_anonymous && (
+          <p
+            role="status"
+            className="mx-auto mt-8 max-w-md rounded-2xl bg-sage/60 p-4 text-center text-sm text-ink"
+          >
+            Votre compte est créé. Vos commandes et vos messages sont bien gardés.
+          </p>
+        )}
+        {user.is_anonymous && <GuestSaveBanner />}
 
         {orders.length === 0 ? (
           <div className="mx-auto mt-12 max-w-md rounded-3xl bg-gradient-to-br from-peach/70 via-rose/60 to-lavender/70 px-6 py-14 text-center">

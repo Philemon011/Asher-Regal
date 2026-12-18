@@ -34,6 +34,8 @@ type OrderDetail = {
   first_name: string;
   last_name: string;
   phone: string;
+  is_guest: boolean;
+  contact_email: string;
   address: string;
   notes: string;
   is_gift: boolean;
@@ -88,7 +90,7 @@ export default async function AdminOrderDetailPage({
   const { data, error } = await supabase
     .from("orders")
     .select(
-      "id, order_number, user_id, status, first_name, last_name, phone, address, notes, is_gift, gift_message, scheduled_for, subtotal, discount, total, fulfillment, delivery_zone_name, delivery_fee_due, paid_at, created_at, payment_due_at, payment_proof_status, payment_proof_path, payment_method, payment_proof_submitted_at, order_items(product_name, unit_price, quantity, line_total), order_status_history(from_status, to_status, changed_by, created_at)"
+      "id, order_number, user_id, status, first_name, last_name, phone, is_guest, contact_email, address, notes, is_gift, gift_message, scheduled_for, subtotal, discount, total, fulfillment, delivery_zone_name, delivery_fee_due, paid_at, created_at, payment_due_at, payment_proof_status, payment_proof_path, payment_method, payment_proof_submitted_at, order_items(product_name, unit_price, quantity, line_total), order_status_history(from_status, to_status, changed_by, created_at)"
     )
     .eq("id", id)
     .maybeSingle();
@@ -289,6 +291,7 @@ export default async function AdminOrderDetailPage({
                 </dt>
                 <dd className="mt-1 text-ink">
                   {order.first_name} {order.last_name}
+                  {order.is_guest && <span className="ml-2 inline-block rounded-full bg-lavender px-2 py-0.5 align-middle text-[11px] font-semibold text-ink">Invité</span>}
                 </dd>
               </div>
               <div>
@@ -305,6 +308,21 @@ export default async function AdminOrderDetailPage({
                   </a>
                 </dd>
               </div>
+              {order.contact_email && (
+                <div className="sm:col-span-2">
+                  <dt className="text-xs font-semibold uppercase tracking-caps text-ink-soft">
+                    E-mail
+                  </dt>
+                  <dd className="mt-1">
+                    <a
+                      href={`mailto:${order.contact_email}`}
+                      className="break-all font-medium text-ink underline underline-offset-4"
+                    >
+                      {order.contact_email}
+                    </a>
+                  </dd>
+                </div>
+              )}
                             <div className="sm:col-span-2">
                 <dt className="text-xs font-semibold uppercase tracking-caps text-ink-soft">
                   {order.fulfillment === "pickup" ? "Réception" : "Adresse"}

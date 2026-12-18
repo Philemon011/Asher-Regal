@@ -1,6 +1,7 @@
 "use server";
 
 import { revalidatePath } from "next/cache";
+import { isValidPhone } from "@/lib/schemas/checkout";
 import { isSupportType } from "@/lib/support";
 import { createClient } from "@/lib/supabase/server";
 
@@ -45,12 +46,25 @@ export async function createSupportRequest(input: {
   subject: string;
   body: string;
   attachments: string[];
+  contactName?: string;
+  contactPhone?: string;
 }): Promise<SupportActionResult> {
   const supabase = await createClient();
   const {
     data: { user },
   } = await supabase.auth.getUser();
   if (!user) return { ok: false, code: "auth" };
+
+  // Invité : un nom et un téléphone pour pouvoir le recontacter.
+  const guest = user.is_anonymous === true;
+  const contactName = String(input?.contactName ?? "").trim();
+  const contactPhone = String(input?.contactPhone ?? "").trim().replace(/\s+/g, " ");
+  if (
+    guest &&
+    (contactName.length < 2 || contactName.length > 120 || !isValidPhone(contactPhone))
+  ) {
+    return { ok: false, code: "invalid" };
+  }
 
   const type = String(input?.type ?? "");
   const orderId = input?.orderId ? String(input.orderId) : null;
@@ -84,6 +98,17 @@ export async function createSupportRequest(input: {
       console.error("create_support_request a échoué :", error?.code);
     }
     return { ok: false, code };
+  }
+
+  if (guest) {
+    const { error: contactError } = await supabase.rpc("set_support_contact", {
+      p_request_id: data,
+      p_name: contactName,
+      p_phone: contactPhone,
+    });
+    if (contactError) {
+      console.error("Coordonnées de la demande non enregistrées :", contactError.code);
+    }
   }
 
   revalidatePath("/compte/demandes");

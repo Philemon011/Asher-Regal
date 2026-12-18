@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { ArrowLeft, Mail, Package, User } from "lucide-react";
+import { ArrowLeft, Mail, Package, Phone, User } from "lucide-react";
 import { adminReply } from "@/app/(admin)/admin/reclamations/actions";
 import { SupportStatusButton } from "@/components/admin/support-status-button";
 import { ReplyBox } from "@/components/support/reply-box";
@@ -31,6 +31,7 @@ type RequestDetail = {
   status: SupportStatus;
   customer_name: string;
   customer_email: string;
+  contact_phone: string;
   order_id: string | null;
   orders: { order_number: number } | null;
   support_messages: SupportMessage[];
@@ -49,7 +50,7 @@ export default async function AdminSupportDetailPage({
   const { data } = await supabase
     .from("support_requests")
     .select(
-      "id, request_number, user_id, type, subject, status, customer_name, customer_email, order_id, orders(order_number), support_messages(id, author_role, body, attachments, created_at)"
+      "id, request_number, user_id, type, subject, status, customer_name, customer_email, contact_phone, order_id, orders(order_number), support_messages(id, author_role, body, attachments, created_at)"
     )
     .eq("id", id)
     .maybeSingle();
@@ -108,6 +109,15 @@ export default async function AdminSupportDetailPage({
             >
               <Mail className="size-4 shrink-0" aria-hidden="true" />
               <span className="truncate">{request.customer_email}</span>
+            </a>
+          )}
+          {request.contact_phone && (
+            <a
+              href={`tel:${request.contact_phone}`}
+              className="inline-flex items-center gap-2 rounded-full bg-cream px-4 py-2 text-ink transition-colors hover:bg-rose/50"
+            >
+              <Phone className="size-4" aria-hidden="true" />
+              {request.contact_phone}
             </a>
           )}
           {request.order_id && request.orders && (
